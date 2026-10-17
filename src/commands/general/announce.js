@@ -50,6 +50,7 @@ class Announce extends Command {
     async execute(interaction) {
         const title = interaction.options.getString("title");
         const message = interaction.options.getString("message");
+        // Fallback to current channel if target is not specified
         const channel = interaction.options.getChannel("channel") || interaction.channel;
 
         const embed = new EmbedBuilder()
