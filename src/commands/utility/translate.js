@@ -59,6 +59,7 @@ class Translate extends Command {
         try {
             translation = await translate(message, { from: srcLang, to: language });
             if (!srcLang) srcLang = translation.raw.ld_result.srclangs;
+        // sometimes the api fails so we catch it here
         } catch {
             interaction.error("utility/translate:UNAVAILABLE", null, { edit: true });
             return;
