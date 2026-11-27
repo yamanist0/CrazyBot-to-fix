@@ -17,10 +17,9 @@ class Ping extends Command {
         });
     }
 
-    /**
-     * Execute the command
-     * @param {ChatInputCommandInteraction} interaction
-     * @returns {Promise<void>}
+/**
+     * Handles running the command logic.
+     * @param {ChatInputCommandInteraction} interaction - The input from Discord
      */
     async execute(interaction) {
         const reply = await interaction.load("information/ping:LOAD", null, { ephemeral: true, fetchReply: true });
