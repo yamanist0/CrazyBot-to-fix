@@ -97,6 +97,7 @@ console.log("Configuring edt options...");
         right_button.setDisabled(weekCourses.length <= 1 || data.page === weekCourses.length - 1);
         this.#edit_embed(interaction, embed, buttons, data);
 
+        // buttons will stop working after 5 minutes
         const time = 300_000;
         const filter = i => i.user.id === interaction.user.id;
         const collector = reply.createMessageComponentCollector({
